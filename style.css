@@ -1,0 +1,82 @@
+/* Infinite Scroll Animation Logic */
+.carousel-container {
+    display: flex;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+.carousel-track {
+    display: flex;
+    width: max-content;
+    animation: scroll 40s linear infinite;
+}
+
+.carousel-track-reverse {
+    display: flex;
+    width: max-content;
+    animation: scroll-reverse 40s linear infinite;
+}
+
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+@keyframes scroll-reverse {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
+}
+
+/* Pause on hover */
+.carousel-container:hover .carousel-track,
+.carousel-container:hover .carousel-track-reverse {
+    animation-play-state: paused;
+}
+
+/* Mobile Screenshot Styling */
+.mobile-screenshot {
+    padding: 0 20px;
+}
+
+.mobile-frame {
+    width: 260px;
+    height: 520px;
+    background: #111;
+    border: 8px solid #222;
+    border-radius: 40px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+.mobile-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Video Card Styling */
+.video-card {
+    width: 220px;
+    margin: 0 15px;
+}
+
+/* Testimonial Card Styling */
+.testimonial-card {
+    flex-shrink: 0;
+}
+
+/* Shadow Gradients for Carousels */
+.shadow-scroll::before,
+.shadow-scroll::after {
+    content: "";
+    position: absolute;
+    top: 0; width: 100px; height: 100%;
+    z-index: 2;
+}
+.shadow-scroll::before { left: 0; background: linear-gradient(to right, #050505, transparent); }
+.shadow-scroll::after { right: 0; background: linear-gradient(to left, #050505, transparent); }
+
+/* Existing reveal styles... */
+.reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+.reveal.active { opacity: 1; transform: translateY(0); }
